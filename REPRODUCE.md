@@ -4,21 +4,19 @@ Built from RONLAW data retrieved on 2026-10-28 by the scripts in `tools/build/` 
 
 | Script | sha256 |
 | --- | --- |
-| fetch.py | `ff047b714e1bfe0c6dc2e97e4d8d3e180b13afee999e2795d03477468b66e262` |
 | parse.py | `90a3ab039b624fbfa2743594436ca301373cc94b172689a1c8a208b132c7e21b` |
 | build.py | `1e1085704894dba7c1f70e27246cacfa34e49a1499057b3414b69f32c33d1404` |
 | docs.py | `f34b59f10fd88e2377b5c1cc77283196c088ee1d30c4ff0db113dce123ac6589` |
 | check_repo.py | `ba8c1de6cd394969a1fd14ef275cce2fee9f9fb8d5c2365ef95f0357555ead69` |
 | test_repo.py | `b098b1312eaca93efe1a8dd65605be7cc9091197019a3276f48b2e2ae396718b` |
 
-Tools: Python 3.12, PyMuPDF (`pymupdf`), git 2.x, curl (Windows). The PDFs' sha256 are in
-[`data/pdf-sha256.tsv`](data/pdf-sha256.tsv); every request made is in [`data/fetch-log.jsonl`](data/fetch-log.jsonl).
+Tools: Python 3.12, PyMuPDF (`pymupdf`), git 2.x. The PDFs' sha256 are in
+[`data/pdf-sha256.tsv`](data/pdf-sha256.tsv).
 
 ## Steps
 
 ```sh
-# 1. RONLAW's index (one request, 33 MB JSON) and every reprint of the two acts (16 PDFs), one request at a time.
-python fetch.py --index
+# 1. The retrieved files: RONLAW's index (33 MB JSON) and every reprint of the two acts (16 PDFs), where build.py reads them.
 # 2. Build. --today is the retrieval day; it dates the documentation commit.
 python build.py ../nauru-law --today 2026-10-28
 # 3. Checks.
@@ -27,6 +25,11 @@ python test_repo.py --repo ../nauru-law      # reader smoke test
 python ../global-law/check_corpus.py ../nauru-law
 python ../test_corpus.py ../nauru-law tools/in_force_on.py
 ```
+
+## Terms
+
+See [`SOURCES.md`](SOURCES.md) for the terms and the copyright position. There is no bulk download; the index API is
+the app's own.
 
 ## Decisions made by hand
 
@@ -62,4 +65,4 @@ git log --format='%(trailers:key=In-force,valueonly,separator=)' main  # never i
 
 - check_repo.py: bytes: 984 files identical, 1 differ only in white space, 0 mismatches; independent words: 8/8 versions match the raw PDF letter for letter
 - test_repo.py: 6/6 passed
-- Rebuild: two builds from the same cache on 2026-10-29 gave the same HEAD (see data/verification.json "rebuild_heads")
+- Rebuild: two builds from the same retrieved files on 2026-10-29 gave the same HEAD (see data/verification.json "rebuild_heads")
