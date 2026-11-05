@@ -117,3 +117,9 @@ any copyright in the following works: ... (b) any Act as defined in the Interpre
 and section 19(b) excludes "any official text of a legislative, administrative or legal nature". The texts were split
 into files and arranged as commits; the wording was not changed. Lexifina's own contributions (the tools, the
 arrangement and the commit messages) are CC0. See [`LICENSE`](LICENSE).
+
+## RONLAW runner batches
+
+Appended by `scripts/nauru-law/runner` (deterministic; each batch reviewed before it is published). New instruments are current-text baselines from the official reprints; a newer reprint of a published act is appended on its operative date; official images are kept under `<act>/assets/<sha256>.<ext>` and listed in `data/assets.tsv`. Held instruments and why: `data/runner-held.csv`.
+
+- Batch 1 (2026-11-05): 257 new instruments (12 Acts), 0 newer reprints, 1 image corrections; list in [`data/runner-batch-1.csv`](data/runner-batch-1.csv).

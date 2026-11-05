@@ -68,3 +68,13 @@ git log --format='%(trailers:key=In-force,valueonly,separator=)' main  # never i
 - check_repo.py: bytes: 984 files identical, 1 differ only in white space, 0 mismatches; independent words: 8/8 versions match the raw PDF letter for letter
 - test_repo.py: 6/6 passed
 - Rebuild: two builds from the same retrieved files on 2026-10-29 gave the same HEAD (see data/verification.json "rebuild_heads")
+
+## Runner batches
+
+Later additions come from `scripts/nauru-law/runner/runner.py` (plan.py selects and renders, verify_batch.py checks each batch against the cached official PDFs):
+
+```sh
+cd scripts/nauru-law/runner
+python -X utf8 plan.py <clone of main> --out plan.json
+python -X utf8 verify_batch.py <batch clone> --base <published main>
+```
