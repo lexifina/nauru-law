@@ -79,6 +79,10 @@ Each change is credited to the Act that made it, at an address that cannot exist
 
 See [`LICENSE`](LICENSE). The texts are not protected by copyright: the Copyright Act 2019 (Nauru), section 15(4), gives none in any Act or regulations, and section 19(b) excludes "any official text of a legislative, administrative or legal nature". The tools, data files, arrangement and commit messages are CC0 1.0.
 
+## Visualisations
+
+- [visualisations/](visualisations/): charts drawn from this repository. Not drawn yet.
+
 ## More
 
 From [lexifina/global-law](https://github.com/lexifina/global-law):
