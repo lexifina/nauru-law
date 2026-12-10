@@ -46,7 +46,7 @@ the app's own.
 
 ## What the AI did and did not do
 
-The repository was built by Claude Code with Claude Opus 5.5 (`claude-opus-5-5`): it found the source and the API,
+The repository was built by an AI model: it found the source and the API,
 checked the terms and the Copyright Act, and wrote the scripts. No AI model writes or edits legal text, and no
 model runs at data-build or git-build time.
 
