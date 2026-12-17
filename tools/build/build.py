@@ -45,7 +45,7 @@ PUBLISHER = ('RONLAW (Department of Justice and Border Control)', 'ronlaw@ronlaw
 ACTS = {
     'constitution': {'dir': 'constitution', 'name': 'Constitution of Nauru 1968', 'label': 'Constitution',
                      'unit': 'article'},
-    'public-service-act-2016': {'dir': 'public-service-act-2016', 'name': 'Public Service Act 2016',
+    'public-service-act-2016': {'dir': 'acts/public-service-act-2016', 'name': 'Public Service Act 2016',
                                 'label': 'Public Service Act 2016', 'unit': 'section'},
 }
 SKIP = re.compile(r'Repulbic|^Public_Service_Act_2016\.[0-9a-f]{8}\.pdf$')  # not reprints; see REPRODUCE.md

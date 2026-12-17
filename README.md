@@ -11,7 +11,7 @@ Part of [lexifina/global-law](https://github.com/lexifina/global-law), one git h
 
 **What is in it now:** the Constitution and the Public Service Act 2016, with their changes since RONLAW's earliest reprint of each (June 2022) as dated commits (7 for the Constitution, 6 for the Act); and 187 other Acts and 145 subsidiary instruments (regulations, rules, orders and notices), each as one current text. [`corpus.json`](corpus.json) lists every instrument with its folder, reprint and day; [`data/runner-held.csv`](data/runner-held.csv) lists what is held back (173 entries), with the reason.
 
-The Constitution is in `constitution/` (`constitution/article/19.md` is Article 19, the appointment of Ministers and the Vice President) and the Public Service Act in `public-service-act-2016/`; every other Act is in `acts/<title>/` and every subsidiary instrument in `subsidiary/<title>/` (`acts/workers-contracts-of-service-act-1922/section/1.md`).
+The Constitution is in `constitution/` (`constitution/article/19.md` is Article 19, the appointment of Ministers and the Vice President) and the Public Service Act in `acts/public-service-act-2016/`; every other Act is in `acts/<title>/` and every subsidiary instrument in `subsidiary/<title>/` (`acts/workers-contracts-of-service-act-1922/section/1.md`).
 
 The text is in English, as RONLAW's reprints print it; their history notes stay in brackets where they print them (`[Art 19 subst Act 6 of 2025 s 4, opn 11 Mar 2025]`).
 

@@ -69,13 +69,19 @@ def tree_files(repo: Path, day: str, act_dir: str) -> dict[str, str]:
     h = next(l.split('\x1f')[0] for l in log.splitlines() if l.split('\x1f')[1].strip() and l.split('\x1f')[1].strip() <= day)
     names = subprocess.run(['git', '-C', str(repo), 'ls-tree', '-r', '--name-only', h, act_dir + '/'],
                            capture_output=True, text=True, encoding='utf-8', check=True).stdout.split()
+    # Commits before the move to acts/ on 2026-12-17 hold the Public Service Act at public-service-act-2016/.
+    old = {'acts/public-service-act-2016': 'public-service-act-2016'}.get(act_dir)
+    if not names and old:
+        names = subprocess.run(['git', '-C', str(repo), 'ls-tree', '-r', '--name-only', h, old + '/'],
+                               capture_output=True, text=True, encoding='utf-8', check=True).stdout.split()
     data = subprocess.run(['git', '-C', str(repo), 'cat-file', '--batch'], input=''.join(f'{h}:{n}\n' for n in names).encode(),
                           capture_output=True, check=True).stdout
     out, pos = {}, 0
     for n in names:
         e = data.index(b'\n', pos)
         size = int(data[pos:e].split()[2])
-        out[n] = data[e + 1:e + 1 + size].decode('utf-8')
+        key = act_dir + n[len(old):] if old and n.startswith(old + '/') else n
+        out[key] = data[e + 1:e + 1 + size].decode('utf-8')
         pos = e + 1 + size + 1
     return out
 

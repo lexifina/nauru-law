@@ -18,7 +18,7 @@
       "versions": 5
     },
     "public-service-act-2016": {
-      "path": "public-service-act-2016/",
+      "path": "acts/public-service-act-2016/",
       "files": 147,
       "versions": 3
     },
@@ -3747,7 +3747,7 @@
   },
   "tool": "tools/in_force_on.py",
   "citation": {
-    "file": "(constitution/article|public-service-act-2016/section)/0*([0-9]+[A-Z]*)\\.md",
+    "file": "(constitution/article|(?:acts/)?public-service-act-2016/section)/0*([0-9]+[A-Z]*)\\.md",
     "cites": "([Aa]rticle|[Ss]ection) ?{n}([^0-9A-Z]|$)"
   }
 }
