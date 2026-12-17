@@ -89,7 +89,7 @@ class Smoke:
 
     def follow(self):
         checked = []
-        for path in ('constitution/article/19.md', 'public-service-act-2016/section/4.md', 'constitution/article/1.md'):
+        for path in ('constitution/article/19.md', 'acts/public-service-act-2016/section/4.md', 'constitution/article/1.md'):
             out = self.git('log', '--follow', '--format=%an%x09%(trailers:key=In-force,valueonly,separator=)', 'main', '--', path)
             rows = [l.split('\t') for l in out.splitlines() if l]
             assert len(rows) >= 2, f'{path}: {len(rows)} commits'

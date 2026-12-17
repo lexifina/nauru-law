@@ -119,7 +119,7 @@ def render(versions: dict, skipped: list, commits: list, names: dict, today: str
             },
         },
         'tool': 'tools/in_force_on.py',
-        'citation': {'file': r'(constitution/article|public-service-act-2016/section)/0*([0-9]+[A-Z]*)\.md',
+        'citation': {'file': r'(constitution/article|(?:acts/)?public-service-act-2016/section)/0*([0-9]+[A-Z]*)\.md',
                      'cites': r'([Aa]rticle|[Ss]ection) ?{n}([^0-9A-Z]|$)'},
     }
 
