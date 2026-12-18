@@ -1,0 +1,23 @@
+{
+"layout": "acts/<title>/, subsidiary/<title>/",
+"since": "2026-12-17",
+"note": "One folder was moved by the layout move of 2026-12-17: public-service-act-2016/ from the top of the repository to acts/public-service-act-2016/ (tools/in_force_on.py MOVED). Every other folder is where the builder puts it. place files a new folder by its name: subsidiary/ for regulations, rules, orders and notices, else acts/.",
+"carry": [
+"tools/in_force_on.py",
+"tools/build/build.py",
+"tools/build/check_repo.py"
+],
+"place": [
+[
+".+-(?:regulations?|rules|orders?|notice|by-laws?)(?:-\\d{4})?",
+"subsidiary/\\g<0>"
+],
+[
+"(?!constitution$)[a-z0-9][a-z0-9-]*",
+"acts/\\g<0>"
+]
+],
+"paths": {
+"public-service-act-2016": "acts/public-service-act-2016"
+}
+}
